@@ -1,0 +1,70 @@
+#pragma once
+#include <string>
+#include "../Utilities/Enums.h"
+#include "Item.h"
+#include "Objective.h"
+#include <vector>
+#include "Quest.h"
+#include <iostream>
+
+Quest::Quest() {
+
+}
+Quest::Quest(std::string questID, std::string questName, std::string traderName,
+	int requiredLevel, std::vector<Objective> objectives) {
+
+}
+Quest::~Quest() {
+
+}
+
+//getters
+std::string Quest::GetQuestID() const {
+	return questID;
+}
+std::string Quest::GetQuestName() const {
+	return questName;
+}
+std::string Quest::GetTraderName() const {
+	return traderName;
+}
+int Quest::GetRequiredLevel() const {
+	return requiredLevel;
+}
+std::vector<Objective> Quest::GetObjectives() const {
+	return objectives;
+}
+bool Quest::IsComplete() const {
+	return complete;
+}
+
+void Quest::DisplayQuest() const {
+	std::cout << "Quest ID: " << questID << std::endl;
+	std::cout << "Quest Name: " << questName << std::endl;
+	std::cout << "Trader Name: " << traderName << std::endl;
+	std::cout << "Required Level: " << requiredLevel << std::endl;
+	std::cout << "Objectives: " << requiredLevel << std::endl;
+	for (int i = 0; i < objectives.size(); i++) {
+		std::cout << i + 1 << ": " << objectives[i].GetDescription() << std::endl;
+	}
+}
+
+//setters
+void Quest::SetQuestID(std::string newQuestID) {
+	questID = newQuestID;
+}
+void Quest::SetQuestName(std::string newQuestName) {
+	questName = newQuestName;
+}
+void Quest::SetTraderName(std::string newTraderName) {
+	traderName = newTraderName;
+}
+void Quest::SetRequiredLevel(int newRequiredLevel) {
+	requiredLevel = newRequiredLevel;
+}
+void Quest::AddObjective(Objective newObjective) {
+	objectives.push_back(newObjective);
+}
+void Quest::SetComplete(bool newComplete) {
+	complete = newComplete;
+}
