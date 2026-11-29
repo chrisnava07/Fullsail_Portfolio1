@@ -7,16 +7,14 @@
 #include "Quest.h"
 #include <iostream>
 
-Quest::Quest() {
+//constructor
+Quest::Quest() : questID{}, questName{}, traderName{}, requiredLevel{0}, objectives{}, complete{false} {}
 
-}
+//overloaded constructor
 Quest::Quest(std::string questID, std::string questName, std::string traderName,
-	int requiredLevel, std::vector<Objective> objectives) {
-
-}
-Quest::~Quest() {
-
-}
+	int requiredLevel, std::vector<Objective> objectives):
+	questID{ questID }, questName{ questName }, traderName{ traderName }, requiredLevel{ requiredLevel }, objectives{ objectives }, complete{ false } {}
+//destructors not required for how I wrote the classes
 
 //getters
 std::string Quest::GetQuestID() const {
@@ -43,9 +41,9 @@ void Quest::DisplayQuest() const {
 	std::cout << "Quest Name: " << questName << std::endl;
 	std::cout << "Trader Name: " << traderName << std::endl;
 	std::cout << "Required Level: " << requiredLevel << std::endl;
-	std::cout << "Objectives: " << requiredLevel << std::endl;
+	std::cout << "Objectives: " << objectives.size() << std::endl;
 	for (int i = 0; i < objectives.size(); i++) {
-		std::cout << i + 1 << ": " << objectives[i].GetDescription() << std::endl;
+		std::cout << i + 1 << ": " << objectives[i].GetDescription() << "\n\tComplete: " << (complete ? "Yes" : "No") << std::endl;
 	}
 }
 

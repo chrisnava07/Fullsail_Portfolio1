@@ -15,8 +15,8 @@ private:
 
 public:
 	Item();
-	Item(std::string itemID, std::string itemName, ItemType itemType, bool stackable);
-	~Item();
+	Item(std::string itemID, std::string itemName, std::string invSlot, ItemType itemType, bool stackable);
+	//destructors not required for how I wrote the classes
 
 	//getters
 	bool IsStackable() const;

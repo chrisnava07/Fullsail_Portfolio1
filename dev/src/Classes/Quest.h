@@ -20,8 +20,8 @@ private:
 public:
 	Quest();
 	Quest(std::string questID, std::string questName, std::string traderName,
-		int requiredLevel, std::vector<Objective> objectives);
-	~Quest();
+		int requiredLevel, std::vector<Objective> objectives = {});
+	//destructors not required for how I wrote the classes
 
 	//getters
 	std::string GetQuestID() const;

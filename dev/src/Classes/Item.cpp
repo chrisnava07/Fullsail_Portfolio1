@@ -4,15 +4,13 @@
 #include "../Utilities/Enums.h"
 #include "Item.h"
 
-Item::Item() {
+//default constructor
+Item::Item() : itemID{}, invSlot{}, itemName{}, itemType{ItemType::Unknown}, stackable{false} {}
 
-}
-Item::Item(std::string itemID, std::string itemName, ItemType itemType, bool stackable) {
-
-}
-Item::~Item() {
-
-}
+//overloaded constructor
+Item::Item(std::string itemID, std::string invSlot, std::string itemName, ItemType itemType, bool stackable) :
+    itemID{ itemID }, itemName{ itemName }, invSlot{}, itemType{ itemType }, stackable{ stackable } {}
+//destructors not required for how I wrote the classes
 
 //getters
 bool Item::IsStackable() const {
@@ -38,7 +36,7 @@ std::string Item::GetInvSlot() const {
 //enum class ItemType { Weapon, Quest, Ammunition, Armor, Food, Medical, Drink, Key, Attachment, Equipment, Miscellaneous, Unknown };
 void Item::DisplayItem() const {
 	std::string stacking;
-	if (IsStackable) {
+	if (IsStackable()) {
 		stacking = "Yes";
 	}
 	else {

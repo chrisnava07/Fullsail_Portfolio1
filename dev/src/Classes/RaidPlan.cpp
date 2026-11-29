@@ -5,17 +5,16 @@
 #include "Item.h"
 #include "../Utilities/Enums.h"
 #include "RaidPlan.h"
+#include <iostream>
 
-RaidPlan::RaidPlan() {
+//default
+RaidPlan::RaidPlan() : mapID{}, mapName{}, selectedQuests{}, requiredQuestItems{} {}
 
-}
-RaidPlan::RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests, std::vector<Item> requiredQuestItems) {
+//overloaded
+RaidPlan::RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests, std::vector<Item> requiredQuestItems) : 
+	mapID{ mapID }, mapName{ mapName }, selectedQuests{ selectedQuests }, requiredQuestItems{ requiredQuestItems } {}
 
-}
-
-RaidPlan::~RaidPlan() {
-
-}
+//destructors not required for how I wrote the classes
 
 //getters
 std::string RaidPlan::GetMapID() const {
@@ -32,9 +31,18 @@ std::vector<Item> RaidPlan::GetRequiredItems() const {
 }
 
 void RaidPlan::DisplayRaidPlan() const {
+	std::cout << "RAID PLAN FOR " << mapName << ":" << std::endl;
+	
 	for (const auto& quest : selectedQuests) {
 		quest.DisplayQuest();
 	}
+	
+	std::cout << "REQUIRED ITEMS:" << std::endl;
+	for (const auto& item : requiredQuestItems) {
+		item.DisplayItem();
+		std::cout << std::endl;
+	}
+
 }
 
 //setters

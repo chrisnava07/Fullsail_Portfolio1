@@ -5,16 +5,14 @@
 #include "Objective.h"
 #include <iostream>
 
-Objective::Objective() {
-	return;
-}
+Objective::Objective() 
+    : objectiveID{}, description{}, objectiveType{ObjectiveType::Unknown}, mapID{}, targetItemID{}, requiredItemCount{ 0 }, complete{ false }, location{} {}
+
 Objective::Objective(std::string objectiveID, std::string description, ObjectiveType objectiveType,
-	std::string mapID, std::string targetItemID, int requiredCount) {
-
-}
-Objective::~Objective() {
-
-}
+	std::string mapID, std::string targetItemID, int requiredCount, bool complete, std::string location): 
+    objectiveID{ objectiveID }, description{ description }, objectiveType{ objectiveType }, 
+    mapID{ mapID }, targetItemID{ targetItemID }, requiredItemCount{ requiredCount }, complete{ complete }, location{ location } {} 
+//destructors not required for how I wrote the classes
 
 //getters
 std::string Objective::GetObjectiveID() const {
@@ -45,7 +43,7 @@ std::string Objective::GetLocation() const {
 void Objective::DisplayObjective() const {
     std::string type;
     //enum class ObjectiveType { Eliminate, FindItem, HandOver, Visit, Plant, Survive, UseItem, Unknown };
-    switch (ObjectiveType) { //this should be converted to a function later
+    switch (objectiveType) { //this should be converted to a function later
     case ObjectiveType::Eliminate:
         type = "Eliminate";
         break;

@@ -16,9 +16,9 @@ private:
 
 public:
 	RaidPlan();
-	RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests,
-		std::vector<Item> requiredQuestItems);
-	~RaidPlan();
+	RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests = {},
+		std::vector<Item> requiredQuestItems = {});
+	//destructors not required for how I wrote the classes
 
 	//getters
 	std::string GetMapID() const;

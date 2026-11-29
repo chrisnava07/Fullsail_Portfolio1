@@ -19,8 +19,8 @@ private:
 public:
 	Objective();
 	Objective(std::string ObjectiveID, std::string description, ObjectiveType objectiveType,
-		std::string mapID, std::string targetItemID, int requiredCount);
-	~Objective();
+		std::string mapID, std::string targetItemID, int requiredCount, bool complete, std::string location);
+	//destructors not required for how I wrote the classes
 
 	//getters
 	std::string GetObjectiveID() const;
