@@ -9,7 +9,7 @@ Item::Item() : itemID{}, invSlot{}, itemName{}, itemType{ItemType::Unknown}, sta
 
 //overloaded constructor
 Item::Item(std::string itemID, std::string invSlot, std::string itemName, ItemType itemType, bool stackable) :
-    itemID{ itemID }, itemName{ itemName }, invSlot{}, itemType{ itemType }, stackable{ stackable } {}
+    itemID{ itemID }, itemName{ itemName }, invSlot{ invSlot }, itemType{ itemType }, stackable{ stackable } {}
 //destructors not required for how I wrote the classes
 
 //getters
