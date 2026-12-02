@@ -1,0 +1,3 @@
+C:\School_Code\Portfolio_1\x64\Debug\libcurl-d.dll
+C:\School_Code\Portfolio_1\x64\Debug\libzd.dll
+C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\TarkovRa.E7D177A2.Up2Date

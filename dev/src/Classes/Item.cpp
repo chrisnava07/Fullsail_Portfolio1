@@ -1,4 +1,3 @@
-#pragma once
 #include <iostream>
 #include <string>
 #include "../Utilities/Enums.h"
@@ -8,8 +7,8 @@
 Item::Item() : itemID{}, invSlot{}, itemName{}, itemType{ItemType::Unknown}, stackable{false} {}
 
 //overloaded constructor
-Item::Item(std::string itemID, std::string invSlot, std::string itemName, ItemType itemType, bool stackable) :
-    itemID{ itemID }, itemName{ itemName }, invSlot{ invSlot }, itemType{ itemType }, stackable{ stackable } {}
+Item::Item(std::string itemID, std::string itemName, ItemType itemType, bool stackable, std::string invSlot) :
+    itemID{ itemID }, itemName{ itemName }, itemType{ itemType }, stackable{ stackable }, invSlot{ invSlot } {}
 //destructors not required for how I wrote the classes
 
 //getters
