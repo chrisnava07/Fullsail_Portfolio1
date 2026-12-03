@@ -28,7 +28,7 @@ public:
 	std::string GetQuestName() const;
 	std::string GetTraderName() const;
 	int GetRequiredLevel() const;
-	std::vector<Objective> GetObjectives() const;
+	std::vector<Objective>& GetObjectives(); //removing const so I can modify objectives on initial pull
 	bool IsComplete() const;
 
 	void DisplayQuest() const;
