@@ -29,7 +29,7 @@ std::string Quest::GetTraderName() const {
 int Quest::GetRequiredLevel() const {
 	return requiredLevel;
 }
-std::vector<Objective> Quest::GetObjectives() const {
+std::vector<Objective>& Quest::GetObjectives(){
 	return objectives;
 }
 bool Quest::IsComplete() const {
@@ -43,7 +43,7 @@ void Quest::DisplayQuest() const {
 	std::cout << "Required Level: " << requiredLevel << std::endl;
 	std::cout << "Objectives: " << objectives.size() << std::endl;
 	for (int i = 0; i < objectives.size(); i++) {
-		std::cout << i + 1 << ": " << objectives[i].GetDescription() << "\n\tComplete: " << (complete ? "Yes" : "No") << std::endl;
+		std::cout << i + 1 << ": " << objectives[i].GetDescription() << "\n\tComplete: " << (objectives[i].GetComplete() ? "Yes" : "No") << std::endl; //I was referencing the quest completion rather than the objective completion
 	}
 }
 

@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
+#include <sstream>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 #include "../src/Classes/RaidPlan.h"
 #include <exception>
 #include <curl/curl.h>
@@ -99,15 +101,55 @@ int main(){
 	std::vector<Quest> questVec = parser.GetQuests();
 
 	std::cout << "QUEST LIST:\n";
+	std::vector<Quest> completedQuestVec;
+	std::vector<Quest> unacceptedIncompleteQuestVec;
+	std::vector<Quest> acceptedIncompleteQuestVec;
+
 	int counter = 0;
-	for (const auto& singleQuest : questVec) {
-		//if (singleQuest.GetQuestName() == "Shooting Cans") {
-		//	singleQuest.DisplayQuest();
-		//}
-		counter ++;
-		std::cout << counter << ". " << singleQuest.GetQuestName() << std::endl;
-		//std::cout << singleQuest.GetQuestID() << " " << singleQuest.GetQuestName() << std::endl;
+	for (auto& singleQuest : questVec) { //removed const because ill need ot modify objective completes throughout
+		std::cout << singleQuest.GetQuestName() << " Completed Y/N?" << std::endl;
+		char completedQuestChar;
+		std::cin >> completedQuestChar;
+
+		if(std::tolower(completedQuestChar) == 'y') {
+			completedQuestVec.push_back(singleQuest);
+		}
+		else {
+			std::cout << "Accepted Y/N?" << std::endl;
+			char acceptedQuestChar;
+			std::cin >> acceptedQuestChar;
+			if (std::tolower(acceptedQuestChar) == 'y') {
+				for (auto& task : singleQuest.GetObjectives()) { //I think this is returning a copy so i need to change the Quest.h/.cpp to be references
+					task.DisplayObjective();
+					char objectiveComplete;
+					std::cout << " Completed Y/N? ";
+					std::cin >> objectiveComplete;
+					if (std::tolower(objectiveComplete) == 'y') {
+						task.SetComplete(true);
+					}
+				}
+				acceptedIncompleteQuestVec.push_back(singleQuest);
+			}
+			else {
+				unacceptedIncompleteQuestVec.push_back(singleQuest);
+			}
+			
+		}
+		counter++;
+		if (counter == 10) { //this is so I can test a small number of quests against the counts below
+			break;
+		}
 	}
 
-	//return 0;
+	
+	std::cout << "Total Quest count: " << questVec.size() << std::endl;
+	std::cout << "Completed Quest count: " << completedQuestVec.size() << std::endl;
+	std::cout << "Accepted and Incomplete Quest count: " << acceptedIncompleteQuestVec.size() << std::endl;
+	std::cout << "Unaccepted and Incomplete Quest count: " << unacceptedIncompleteQuestVec.size() << std::endl;
+
+	for (const auto& quest : acceptedIncompleteQuestVec) {
+		quest.DisplayQuest();
+	}
+
+	return 0;
 }
