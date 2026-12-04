@@ -12,93 +12,77 @@
 #include "../src/API/TarkovDataParser.h"
 #include "../src/Classes/Quest.h"
 
+//function declarations in main
+void UserQuestProgression(std::vector<Quest> questVec); // this will have the user input which quests they've completed or not
+void DisplayMainMenu();
+int GetMenuChoice();
+void CompleteQuest();
+void CompleteObjective();
+
 
 int main(){
 
-
-	//THIS CHUNK OF COMMENTED CODE (ENDS AT +++++++++++++++++++++) IS THE INITIAL BATCH OF TESTS
-	////Quest(std::string questID, std::string questName, std::string traderName, int requiredLevel, std::vector<Objective> objectives = {}); //objectives are optional
-	//Quest testQuest("quest1", "Test Quest 1", "Prapor", 1);
-	//testQuest.DisplayQuest(); // tested good to this point
-
-	//std::cout << "\n\n";
-
-	////Item(std::string itemID, std::string itemName, ItemType itemType, bool stackable);
-	//Item markerTest("testItem1", "1x1", "Marker1", ItemType::Equipment, false);
-	//markerTest.DisplayItem(); //tested good to this point
-
-	//std::cout << "\n\n";
-
-
-	////Objective(std::string ObjectiveID, std::string description, ObjectiveType objectiveType, std::string mapID, std::string targetItemID, int requiredCount, bool complete, std::string location);
-	//Objective testObjective("testObj1", "Mark the truck", ObjectiveType::Plant, "factory", markerTest.GetItemID(), 3, false, "basement"); //testing with a plant because that requires an item, make item first, test objective after
-	//testObjective.DisplayObjective(); //tested good to this point
-
-	//std::cout << "\n\n";
-
-	//testQuest.AddObjective(testObjective);
-	//testQuest.DisplayQuest(); //tested good to this point
-
-	//std::cout << "\n\n";
-
-	////RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests = {}, std::vector<Item> requiredQuestItems = {});
-	//RaidPlan raidPlanTest("factoryID", "Factory");
-	//raidPlanTest.DisplayRaidPlan(); //tested good to this point
-
-	//std::cout << "\n\n";
-
-	//raidPlanTest.AddQuest(testQuest);
-	//raidPlanTest.DisplayRaidPlan();
-
-	//std::cout << "\n\n";
-
-	////creating a second quest to add to a raid plan
-	//Quest testQuest2("quest2", "Test Quest 2", "Skier", 1);
-	//Objective testObjective2("testObj1", "Mark the truck 2 ", ObjectiveType::Plant, "factory 2", markerTest.GetItemID(), 3, false, "basement 2");
-	//testQuest2.AddObjective(testObjective2);
-
-	//raidPlanTest.AddQuest(testQuest2);
-	//raidPlanTest.DisplayRaidPlan();
-	// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-
-	//THIS CHUNK OF CODE (ENDING WITH ++++++++) WAS AI GENERATED (ChatGPT) TO TEST THE API PORTION THAT AI ALSO WROTE
-	//Initialize the CURL library
-	//if (curl_global_init(CURL_GLOBAL_DEFAULT) != CURLE_OK)
-	//{
-	//	std::cerr << "CURL initialization failed.\n";
-	//	return 1;
-	//}
-
-	//int result = 0;
-
-	//try
-	//{
-	//	// Create the API object
-	//	TarkovAPI api;
-
-	//	// Download and save all API data
-	//	api.RefreshData("dev/data");
-	//}
-	//catch (const std::exception& error)
-	//{
-	//	std::cerr << "Error: "
-	//		<< error.what()
-	//		<< std::endl;
-
-	//	result = 1;
-	//}
-
-	//// Release resources used by the CURL library
-	//curl_global_cleanup();
-
-	//return result;
-	//++++++++++++++++++++++++++++++++
-	
-
+	bool running = true;
 	TarkovDataParser parser;
 	parser.LoadData();
 	std::vector<Quest> questVec = parser.GetQuests();
+
+	DisplayMainMenu();
+	int userInput = 0;
+
+	while (running) {
+		userInput = GetMenuChoice();
+		switch (userInput) {
+		case 1:
+			UserQuestProgression(questVec);
+			break;
+		case 2:
+			CompleteQuest();
+			break;
+		case 3:
+			std::cout << "Complete Objective" << std::endl;
+			break;
+		case 4:
+			std::cout << "Update Player Information" << std::endl;
+			break;
+		case 5:
+			std::cout << "Select Raid Map" << std::endl;
+			break;
+		case 6:
+			std::cout << "Select Quest" << std::endl;
+			break;
+		case 7:
+			std::cout << "Switch Profile [STRETCH GOAL]" << std::endl;
+			break;
+		case 8:
+			std::cout << "New Profile [STRETCH GOAL]" << std::endl;
+			break;
+		case 9:
+			std::cout << "QUITTING" << std::endl;
+			running = false;
+		default:
+			std::cout << "SELECT AGAIN" << std::endl;
+			break;
+		}
+	}
+	return 0;
+}
+
+void DisplayMainMenu() {
+	std::cout << "\tMAIN MENU \n"
+		<< "SELECT NUMBER OPTION\n"
+		<< "1. Quest Progression Input\n"
+		<< "2. Complete Quest\n"
+		<< "3. Complete Objective\n"
+		<< "4. Update Player Information\n"
+		<< "5. Select Raid Map\n"
+		<< "6. Select Quest\n"
+		<< "7. Switch Profile [STRETCH GOAL]\n"
+		<< "8. New Profile [STRETCH GOAL]\n";
+}
+void UserQuestProgression(std::vector<Quest> questVec) {
+
+	std::cout << "Quest Progression Input" << std::endl;
 
 	std::cout << "QUEST LIST:\n";
 	std::vector<Quest> completedQuestVec;
@@ -111,7 +95,7 @@ int main(){
 		char completedQuestChar;
 		std::cin >> completedQuestChar;
 
-		if(std::tolower(completedQuestChar) == 'y') {
+		if (std::tolower(completedQuestChar) == 'y') {
 			completedQuestVec.push_back(singleQuest);
 		}
 		else {
@@ -133,7 +117,7 @@ int main(){
 			else {
 				unacceptedIncompleteQuestVec.push_back(singleQuest);
 			}
-			
+
 		}
 		counter++;
 		if (counter == 10) { //this is so I can test a small number of quests against the counts below
@@ -141,7 +125,6 @@ int main(){
 		}
 	}
 
-	
 	std::cout << "Total Quest count: " << questVec.size() << std::endl;
 	std::cout << "Completed Quest count: " << completedQuestVec.size() << std::endl;
 	std::cout << "Accepted and Incomplete Quest count: " << acceptedIncompleteQuestVec.size() << std::endl;
@@ -151,5 +134,46 @@ int main(){
 		quest.DisplayQuest();
 	}
 
-	return 0;
+	//add in storing all this information to CSV at later time, potentially integrate with profile management
+}
+
+int GetMenuChoice() {
+	std::string userInput;
+	
+	std::cin >> userInput;
+
+	int result = std::stoi(userInput);
+
+	return result;
+}
+
+void CompleteQuest() {
+	std::cout << "Complete Quest" << std::endl;
+	//load  active user's accepted quests
+	std::vector<Quest> acceptedQuests;
+	std::cout << "Which Quest would you like to complete?" << std::endl;
+	int counter = 1;
+	//present the quests 
+	for (auto& singleQuest : acceptedQuests) { //removed const because ill need ot modify objective completes throughout
+		std::cout << counter << ". " << singleQuest.GetQuestName() << std::endl;
+		counter++;
+	}
+	bool invalidChoice = true;
+	int userInput = 0; //setting userinput outside the loop so it lives after the loop ends
+	while (invalidChoice) {
+		userInput = GetMenuChoice();
+		int highestChoiceAvailable = acceptedQuests.size();
+
+		if (userInput > 0 && userInput <= highestChoiceAvailable) { //this ensures they input a number that's 1 to however large the accepted quest vector is.
+			invalidChoice = false;
+		}
+	}
+	std::cout << "Complete " << acceptedQuests[userInput - 1].GetQuestName() << "? 1 for yes, 2 for no";
+	int completionChoice = GetMenuChoice();
+	if (completionChoice == 1) {
+		acceptedQuests[userInput - 1].SetComplete(true);
+	}
+	else if (completionChoice == 2) {
+		std::cout << "Back to Main Menu" << std::endl;
+	}
 }

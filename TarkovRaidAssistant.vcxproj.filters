@@ -36,6 +36,9 @@
     <ClCompile Include="dev\src\API\TarkovDataParser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="dev\src\Classes\PMC.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dev\src\classes\Item.h">
@@ -57,6 +60,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="dev\src\API\TarkovDataParser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dev\src\Classes\PMC.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
