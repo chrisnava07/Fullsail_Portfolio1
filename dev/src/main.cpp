@@ -2,6 +2,7 @@
 #include <string>
 #include <sstream>
 #include <vector>
+#include <map>
 #include <iostream>
 #include <algorithm>
 #include "../src/Classes/RaidPlan.h"
@@ -14,11 +15,14 @@
 #include "Classes/PMC.h"
 
 //function declarations in main
-void UserQuestProgression(std::vector<Quest> questVec); // this will have the user input which quests they've completed or not
+void UserQuestProgression(PMC& activeProfile, std::vector<Quest> questVec); // this will have the user input which quests they've completed or not
 void DisplayMainMenu();
 int GetMenuChoice();
-void CompleteQuest();
+void CompleteQuest(PMC& activeProfile, const std::string& questID);
 void CompleteObjective();
+void DisplayQuests(const PMC&);
+void DisplayObjectives(const PMC& activeProfile, const std::string& questID);
+void SelectRaidMap();
 
 
 int main(){
@@ -27,66 +31,125 @@ int main(){
 	TarkovDataParser parser;
 	parser.LoadData();
 	std::vector<Quest> questVec = parser.GetQuests();
-
-	std::vector<Quest> tenQuests(questVec.begin(), questVec.begin() + 10);
-
-	PMC testPMC(1, "Test PMC", tenQuests);
-	std::cout << "unaccepted quests, accepted quests, completed quests" << std::endl;
-	std::cout << "starting: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
+	std::map<std::string, std::string> maps = parser.GetMaps();
+	std::vector<std::string> mapKeys;
 	
-	std::string questAID = tenQuests[0].GetQuestID();
-	testPMC.AcceptQuest(questAID);
-	std::cout << "accepted 1: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
 	
-	std::string questBID = tenQuests[1].GetQuestID();
-	testPMC.AcceptQuest(questBID);
-	std::cout << "accepted 2: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
-	
-	std::string completeObjectiveID = testPMC.GetAcceptedIncompleteQuests()[0].GetObjectives()[0].GetObjectiveID();
-	testPMC.UpdateObjective(testPMC.GetAcceptedIncompleteQuests()[0].GetQuestID(), completeObjectiveID);
-	std::cout << "update objective: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
-	
-	testPMC.CompleteQuest(questAID);
-	std::cout << "completed questA: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
-
-	testPMC.CompleteQuest(questAID);
-	std::cout << "completed questA again: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
-
-	testPMC.AcceptQuest(questBID);
-	std::cout << "accept questB again: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
-		testPMC.GetCompletedQuests().size() << std::endl;
-
-	testPMC.ResetProgression(tenQuests);
+	PMC activeProfile(1,"PMC",questVec);
 
 	DisplayMainMenu();
 	int userInput = 0;
+	int userQuestSelect;
+	int userObjectiveSelect;
+	int userMapSelect;
+	int counter;
+	std::string selectedMapID = "";
+	std::vector<Quest> selectedRaidQuests;
+	Quest selectedQuest;
+
 
 	while (running) {
 		userInput = GetMenuChoice();
 		switch (userInput) {
 		case 1:
-			UserQuestProgression(questVec);
+			UserQuestProgression(activeProfile, questVec);
 			break;
 		case 2:
-			CompleteQuest();
+			std::cout << "Complete Quest" << std::endl;
+			//load  active user's accepted quests
+			std::cout << "Which Quest would you like to complete? 0 to cancel" << std::endl;
+			//present the quests 
+			DisplayQuests(activeProfile);
+
+			userQuestSelect = GetMenuChoice() - 1;
+
+			if (userQuestSelect < 0 || userQuestSelect >= activeProfile.GetAcceptedIncompleteQuests().size()) {
+				break;
+			}
+			selectedQuest = activeProfile.GetAcceptedIncompleteQuests()[userQuestSelect];
+
+			CompleteQuest(activeProfile, selectedQuest.GetQuestID());
 			break;
 		case 3:
 			std::cout << "Complete Objective" << std::endl;
+			std::cout << "Which accepted Quest would you like to complete an objective on? 0 to cancel\n";
+
+			DisplayQuests(activeProfile);
+			userQuestSelect = GetMenuChoice() - 1;
+
+			if (userQuestSelect < 0 || userQuestSelect >= activeProfile.GetAcceptedIncompleteQuests().size()) {
+				break;
+			}
+			selectedQuest = activeProfile.GetAcceptedIncompleteQuests()[userQuestSelect];
+			
+			std::cout << "Which Objective would you like to complete? 0 to cancel\n";
+			DisplayObjectives(activeProfile, selectedQuest.GetQuestID());
+			userObjectiveSelect = GetMenuChoice() - 1;
+			if (userObjectiveSelect < 0 || userObjectiveSelect >= selectedQuest.GetObjectives().size()) {
+				break;
+			}
+
+			activeProfile.UpdateObjective(selectedQuest.GetQuestID(), selectedQuest.GetObjectives()[userObjectiveSelect].GetObjectiveID());
 			break;
 		case 4:
 			std::cout << "Update Player Information" << std::endl;
+			std::cout << "Which profile information do you want to update? 0 to cancel" << std::endl;
+			std::cout << "1. Level \n2. Name" << std::endl;
+			userInput = GetMenuChoice();
+			
+			if (userInput <= 0 || userInput > 2) {
+				break;
+			}
+			else if (userInput == 1) {
+				std::cout << "Input new level:" << std::endl;
+				int newLevel;
+				std::cin >> newLevel;
+				activeProfile.SetLevel(newLevel);
+			}
+			else if (userInput == 2) {
+				std::cout << "Input new name:" << std::endl;
+				std::string newName;
+				std::cin >> newName;
+				activeProfile.SetName(newName);
+			}
+
 			break;
 		case 5:
 			std::cout << "Select Raid Map" << std::endl;
+			std::cout << "Which specific map do you want to run? 0 to cancel" << std::endl;
+			counter = 1;
+			for (const auto& [mapID, mapName] : maps) {
+				std::cout << counter << ". " << mapName << std::endl;
+				//storing keys in a vector as I go seems like the easiest way to access
+				mapKeys.push_back(mapID);
+				counter++;
+			}
+			userMapSelect = GetMenuChoice() - 1;
+			if (userMapSelect < 0 || userMapSelect >= maps.size()) {
+				break;
+			}
+			selectedMapID = mapKeys[userMapSelect];
+
+			std::cout << "SELECTED " << maps[selectedMapID] << std::endl;
+
 			break;
 		case 6:
 			std::cout << "Select Quest" << std::endl;
+
+			if (activeProfile.GetAcceptedIncompleteQuests().empty()) {
+				std::cout << "You have no accepted quests.\n";
+				break;
+			}
+			std::cout << "Which accepted Quest would you like to select?\n";
+			
+			DisplayQuests(activeProfile);
+			userQuestSelect = GetMenuChoice() - 1;
+
+			if (userQuestSelect < 0 || userQuestSelect >= activeProfile.GetAcceptedIncompleteQuests().size()) {
+				break;
+			}
+			selectedQuest = activeProfile.GetAcceptedIncompleteQuests()[userQuestSelect];
+			selectedRaidQuests.push_back(selectedQuest);
 			break;
 		case 7:
 			std::cout << "Switch Profile [STRETCH GOAL]" << std::endl;
@@ -115,46 +178,79 @@ void DisplayMainMenu() {
 		<< "5. Select Raid Map\n"
 		<< "6. Select Quest\n"
 		<< "7. Switch Profile [STRETCH GOAL]\n"
-		<< "8. New Profile [STRETCH GOAL]\n";
+		<< "8. New Profile [STRETCH GOAL]\n"
+		<< "9. Quit\n";
 }
-void UserQuestProgression(std::vector<Quest> questVec) {
+void UserQuestProgression(PMC& activeProfile, std::vector<Quest> questVec) {
 
 	std::cout << "Quest Progression Input" << std::endl;
 
 	std::cout << "QUEST LIST:\n";
-	std::vector<Quest> completedQuestVec;
-	std::vector<Quest> unacceptedIncompleteQuestVec;
-	std::vector<Quest> acceptedIncompleteQuestVec;
+	if (activeProfile.GetUnacceptedQuests().empty() &&
+		activeProfile.GetAcceptedIncompleteQuests().empty() && activeProfile.GetCompletedQuests().empty()) {
+		for (auto& singleQuest : questVec) {
+			activeProfile.AddUnacceptedQuest(singleQuest); //if all quest vectors are empty, fully populate the unaccepted quests to interate through
+		}
+	}
 
 	int counter = 0;
-	for (auto& singleQuest : questVec) { //removed const because ill need ot modify objective completes throughout
-		std::cout << singleQuest.GetQuestName() << " Completed Y/N?" << std::endl;
+	for (auto& singleQuest : activeProfile.GetUnacceptedQuests()) { //removed const because ill need ot modify objective completes throughout
+		std::cout << singleQuest.GetQuestName() << " Completed Y/N? or A if you've accepted that quest" << std::endl;
 		char completedQuestChar;
 		std::cin >> completedQuestChar;
 
+		std::string questID = singleQuest.GetQuestID();
 		if (std::tolower(completedQuestChar) == 'y') {
-			completedQuestVec.push_back(singleQuest);
+			auto it = std::find_if(activeProfile.GetAcceptedIncompleteQuests().begin(), activeProfile.GetAcceptedIncompleteQuests().end(), [questID](const Quest& singleQuest) {
+				return singleQuest.GetQuestID() == questID;
+				});
+			if (it != activeProfile.GetAcceptedIncompleteQuests().end()) {
+				activeProfile.AcceptQuest(questID);
+				activeProfile.CompleteQuest(questID);
+			}
+		
 		}
-		else {
-			std::cout << "Accepted Y/N?" << std::endl;
-			char acceptedQuestChar;
-			std::cin >> acceptedQuestChar;
-			if (std::tolower(acceptedQuestChar) == 'y') {
-				for (auto& task : singleQuest.GetObjectives()) { //I think this is returning a copy so i need to change the Quest.h/.cpp to be references
-					task.DisplayObjective();
-					char objectiveComplete;
-					std::cout << " Completed Y/N? ";
-					std::cin >> objectiveComplete;
-					if (std::tolower(objectiveComplete) == 'y') {
-						task.SetComplete(true);
+		else if (std::tolower(completedQuestChar) == 'a') {
+
+			if (activeProfile.AcceptQuest(questID)) {
+
+				auto it = std::find_if(
+					activeProfile.GetAcceptedIncompleteQuests().begin(),
+					activeProfile.GetAcceptedIncompleteQuests().end(),
+					[questID](const Quest& singleQuest) {
+						return singleQuest.GetQuestID() == questID;
+					});
+
+				if (it != activeProfile.GetAcceptedIncompleteQuests().end()) {
+
+					std::cout << "Have you completed any part of "
+						<< it->GetQuestName() << "? Y/N" << std::endl;
+
+					char completeAnyObjectivesChar;
+					std::cin >> completeAnyObjectivesChar;
+
+					if (std::tolower(completeAnyObjectivesChar) == 'y') {
+
+						for (auto& singleObjective : it->GetObjectives()) {
+
+							std::cout << "Completed "
+								<< singleObjective.GetDescription()
+								<< "? Y/N\n";
+
+							char completeSingleObjectivesChar;
+							std::cin >> completeSingleObjectivesChar;
+
+							if (std::tolower(completeSingleObjectivesChar) == 'y') {
+
+								activeProfile.UpdateObjective(
+									questID,
+									singleObjective.GetObjectiveID()
+								);
+							}
+						}
 					}
 				}
-				acceptedIncompleteQuestVec.push_back(singleQuest);
 			}
-			else {
-				unacceptedIncompleteQuestVec.push_back(singleQuest);
-			}
-
 		}
 		counter++;
 		if (counter == 10) { //this is so I can test a small number of quests against the counts below
@@ -163,20 +259,15 @@ void UserQuestProgression(std::vector<Quest> questVec) {
 	}
 
 	std::cout << "Total Quest count: " << questVec.size() << std::endl;
-	std::cout << "Completed Quest count: " << completedQuestVec.size() << std::endl;
-	std::cout << "Accepted and Incomplete Quest count: " << acceptedIncompleteQuestVec.size() << std::endl;
-	std::cout << "Unaccepted and Incomplete Quest count: " << unacceptedIncompleteQuestVec.size() << std::endl;
-
-	for (const auto& quest : acceptedIncompleteQuestVec) {
-		quest.DisplayQuest();
-	}
+	std::cout << "Completed Quest count: " << activeProfile.GetCompletedQuests().size() << std::endl;
+	std::cout << "Accepted and Incomplete Quest count: " << activeProfile.GetAcceptedIncompleteQuests().size() << std::endl;
+	std::cout << "Unaccepted and Incomplete Quest count: " << activeProfile.GetUnacceptedQuests().size() << std::endl;
 
 	//add in storing all this information to CSV at later time, potentially integrate with profile management
 }
 
 int GetMenuChoice() {
 	std::string userInput;
-	
 	std::cin >> userInput;
 
 	int result = std::stoi(userInput);
@@ -184,33 +275,34 @@ int GetMenuChoice() {
 	return result;
 }
 
-void CompleteQuest() {
-	std::cout << "Complete Quest" << std::endl;
-	//load  active user's accepted quests
-	std::vector<Quest> acceptedQuests;
-	std::cout << "Which Quest would you like to complete?" << std::endl;
+void CompleteQuest(PMC& activeProfile, const std::string& questID) {
+	auto it = std::find_if(activeProfile.GetAcceptedIncompleteQuests().begin(), activeProfile.GetAcceptedIncompleteQuests().end(), [questID](const Quest& singleQuest) {
+		return singleQuest.GetQuestID() == questID;
+		});
+
+	if (it != activeProfile.GetAcceptedIncompleteQuests().end()) {
+		activeProfile.CompleteQuest(questID);
+		}
+}
+
+void DisplayQuests(const PMC& activeProfile) {
 	int counter = 1;
-	//present the quests 
-	for (auto& singleQuest : acceptedQuests) { //removed const because ill need ot modify objective completes throughout
-		std::cout << counter << ". " << singleQuest.GetQuestName() << std::endl;
+	for (auto& singleQuest : activeProfile.GetAcceptedIncompleteQuests()) {
+		std::cout << counter << ". " << singleQuest.GetQuestName();
 		counter++;
 	}
-	bool invalidChoice = true;
-	int userInput = 0; //setting userinput outside the loop so it lives after the loop ends
-	while (invalidChoice) {
-		userInput = GetMenuChoice();
-		int highestChoiceAvailable = acceptedQuests.size();
+}
+void DisplayObjectives(const PMC& activeProfile, const std::string& questID) {
+	auto it = std::find_if(activeProfile.GetAcceptedIncompleteQuests().begin(), activeProfile.GetAcceptedIncompleteQuests().end(), [questID](const Quest& singleQuest) {
+		return singleQuest.GetQuestID() == questID;
+		});
 
-		if (userInput > 0 && userInput <= highestChoiceAvailable) { //this ensures they input a number that's 1 to however large the accepted quest vector is.
-			invalidChoice = false;
+	if (it != activeProfile.GetAcceptedIncompleteQuests().end()) {
+		std::string objectiveID;
+		int counter = 1;
+		for (const Objective& singleObjective : it->GetObjectives()) {
+			std::cout << counter << ". " << singleObjective.GetDescription() << std::endl;
+			counter++;
 		}
-	}
-	std::cout << "Complete " << acceptedQuests[userInput - 1].GetQuestName() << "? 1 for yes, 2 for no";
-	int completionChoice = GetMenuChoice();
-	if (completionChoice == 1) {
-		acceptedQuests[userInput - 1].SetComplete(true);
-	}
-	else if (completionChoice == 2) {
-		std::cout << "Back to Main Menu" << std::endl;
-	}
+		}
 }

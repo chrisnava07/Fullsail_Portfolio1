@@ -28,6 +28,9 @@ const std::vector<Quest>& PMC::GetCompletedQuests() const {
 void PMC::SetLevel(int newLevel) {
 	level = newLevel;
 }
+void PMC::SetName(std::string newName) {
+	name = newName;
+}
 
 void PMC::AddUnacceptedQuest(const Quest& newQuest) {
 	unacceptedQuests.push_back(newQuest);

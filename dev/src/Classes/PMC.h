@@ -28,6 +28,7 @@ public:
 	const std::vector<Quest>& GetCompletedQuests() const;
 
 	void SetLevel(int newLevel);
+	void SetName(std::string newName);
 
 	//these 3 will primarily be used to set up an initial PMC profile
 	void AddUnacceptedQuest(const Quest& newQuest);
