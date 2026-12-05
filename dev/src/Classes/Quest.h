@@ -29,6 +29,7 @@ public:
 	std::string GetTraderName() const;
 	int GetRequiredLevel() const;
 	std::vector<Objective>& GetObjectives(); //removing const so I can modify objectives on initial pull
+	const std::vector<Objective>& GetObjectives() const; //ChatGPT helped me troubleshoot this const overload
 	bool IsComplete() const;
 
 	void DisplayQuest() const;

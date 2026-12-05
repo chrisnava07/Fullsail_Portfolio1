@@ -32,6 +32,11 @@ int Quest::GetRequiredLevel() const {
 std::vector<Objective>& Quest::GetObjectives(){
 	return objectives;
 }
+
+const std::vector<Objective>& Quest::GetObjectives() const { //ChatGPT helped me troubleshoot this const overload
+	//I had no idea what this error meant: error C2088: built-in operator '[' cannot be applied to an operand of type 'std::vector<Objective,std::allocator<Objective>>'
+	return objectives;
+}
 bool Quest::IsComplete() const {
 	return complete;
 }
@@ -64,5 +69,8 @@ void Quest::AddObjective(Objective newObjective) {
 	objectives.push_back(newObjective);
 }
 void Quest::SetComplete(bool newComplete) {
+	for (auto& singleobjective : objectives) {
+		singleobjective.SetComplete(true);
+	}
 	complete = newComplete;
 }

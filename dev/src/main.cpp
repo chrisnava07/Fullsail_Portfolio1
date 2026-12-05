@@ -11,6 +11,7 @@
 #include <filesystem>
 #include "../src/API/TarkovDataParser.h"
 #include "../src/Classes/Quest.h"
+#include "Classes/PMC.h"
 
 //function declarations in main
 void UserQuestProgression(std::vector<Quest> questVec); // this will have the user input which quests they've completed or not
@@ -26,6 +27,42 @@ int main(){
 	TarkovDataParser parser;
 	parser.LoadData();
 	std::vector<Quest> questVec = parser.GetQuests();
+
+	std::vector<Quest> tenQuests(questVec.begin(), questVec.begin() + 10);
+
+	PMC testPMC(1, "Test PMC", tenQuests);
+	std::cout << "unaccepted quests, accepted quests, completed quests" << std::endl;
+	std::cout << "starting: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+	
+	std::string questAID = tenQuests[0].GetQuestID();
+	testPMC.AcceptQuest(questAID);
+	std::cout << "accepted 1: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+	
+	std::string questBID = tenQuests[1].GetQuestID();
+	testPMC.AcceptQuest(questBID);
+	std::cout << "accepted 2: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+	
+	std::string completeObjectiveID = testPMC.GetAcceptedIncompleteQuests()[0].GetObjectives()[0].GetObjectiveID();
+	testPMC.UpdateObjective(testPMC.GetAcceptedIncompleteQuests()[0].GetQuestID(), completeObjectiveID);
+	std::cout << "update objective: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+	
+	testPMC.CompleteQuest(questAID);
+	std::cout << "completed questA: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+
+	testPMC.CompleteQuest(questAID);
+	std::cout << "completed questA again: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+
+	testPMC.AcceptQuest(questBID);
+	std::cout << "accept questB again: \n" << testPMC.GetUnacceptedQuests().size() << "\t" << testPMC.GetAcceptedIncompleteQuests().size() << "\t" <<
+		testPMC.GetCompletedQuests().size() << std::endl;
+
+	testPMC.ResetProgression(tenQuests);
 
 	DisplayMainMenu();
 	int userInput = 0;
