@@ -878,6 +878,17 @@ Quest TarkovDataParser::GetQuestByName(
 // MAP RETRIEVAL
 // ==================================================
 
+std::map<std::string, std::string> TarkovDataParser::GetMaps() const {
+
+    std::map<std::string, std::string> maps;
+
+    for (const auto& entry : mapData.items()) {
+        maps[entry.key()] = GetMapName(entry.key());
+    }
+
+    return maps;
+}
+
 std::string TarkovDataParser::GetMapName(
     const std::string& mapID) const
 {

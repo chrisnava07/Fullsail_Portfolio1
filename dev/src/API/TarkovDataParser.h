@@ -2,6 +2,7 @@
 
 #include <string>
 #include <vector>
+#include <map>
 #include <nlohmann/json.hpp>
 
 #include "../Classes/Item.h"
@@ -136,6 +137,9 @@ public:
     ) const;
 
     // Map retrieval
+    std::map<std::string, std::string> GetMaps(
+    ) const;
+
     std::string GetMapName(
         const std::string& mapID
     ) const;
