@@ -118,6 +118,7 @@ int main(){
 			std::cout << "Select Raid Map" << std::endl;
 			std::cout << "Which specific map do you want to run? 0 to cancel" << std::endl;
 			counter = 1;
+			mapKeys.clear(); // clearing in case you select a map more than 1 time
 			for (const auto& [mapID, mapName] : maps) {
 				std::cout << counter << ". " << mapName << std::endl;
 				//storing keys in a vector as I go seems like the easiest way to access
@@ -125,7 +126,7 @@ int main(){
 				counter++;
 			}
 			userMapSelect = GetMenuChoice() - 1;
-			if (userMapSelect < 0 || userMapSelect >= maps.size()) {
+			if (userMapSelect < 0 || userMapSelect >= mapKeys.size()) {
 				break;
 			}
 			selectedMapID = mapKeys[userMapSelect];
@@ -194,17 +195,19 @@ void UserQuestProgression(PMC& activeProfile, std::vector<Quest> questVec) {
 	}
 
 	int counter = 0;
-	for (auto& singleQuest : activeProfile.GetUnacceptedQuests()) { //removed const because ill need ot modify objective completes throughout
+	//ran into some issues running this if you attempt to accept a quest twice. the vibes say that I need to iterate over a copy of the quests vs the one in the PMC object
+	std::vector<Quest> incompleteQuests = activeProfile.GetUnacceptedQuests();
+	for (auto& singleQuest : incompleteQuests) { //removed const because ill need ot modify objective completes throughout
 		std::cout << singleQuest.GetQuestName() << " Completed Y/N? or A if you've accepted that quest" << std::endl;
 		char completedQuestChar;
 		std::cin >> completedQuestChar;
 
 		std::string questID = singleQuest.GetQuestID();
 		if (std::tolower(completedQuestChar) == 'y') {
-			auto it = std::find_if(activeProfile.GetAcceptedIncompleteQuests().begin(), activeProfile.GetAcceptedIncompleteQuests().end(), [questID](const Quest& singleQuest) {
+			auto it = std::find_if(incompleteQuests.begin(), incompleteQuests.end(), [questID](const Quest& singleQuest) {
 				return singleQuest.GetQuestID() == questID;
 				});
-			if (it != activeProfile.GetAcceptedIncompleteQuests().end()) {
+			if (it != incompleteQuests.end()) {
 				activeProfile.AcceptQuest(questID);
 				activeProfile.CompleteQuest(questID);
 			}
