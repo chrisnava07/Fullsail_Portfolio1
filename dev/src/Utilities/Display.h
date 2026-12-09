@@ -2,8 +2,6 @@
 #include "../Classes/PMC.h"
 #include <iostream>
 
-
-
 void ClearScreen();
 void DisplayMainMenu();
 void DisplayQuests(const PMC&);

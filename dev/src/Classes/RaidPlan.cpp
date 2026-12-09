@@ -8,11 +8,12 @@
 #include <iostream>
 
 //default
-RaidPlan::RaidPlan() : mapID{}, mapName{}, selectedQuests{}, requiredQuestItems{} {}
+RaidPlan::RaidPlan() : mapID{}, mapName{}, selectedQuests{}, requiredQuestItems{}, priorityQuestID{} {}
 
 //overloaded
-RaidPlan::RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests, std::vector<Item> requiredQuestItems) : 
-	mapID{ mapID }, mapName{ mapName }, selectedQuests{ selectedQuests }, requiredQuestItems{ requiredQuestItems } {}
+RaidPlan::RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests, std::vector<Item> requiredQuestItems, std::string priorityQuestID) : 
+	mapID{ mapID }, mapName{ mapName }, selectedQuests{ selectedQuests }, requiredQuestItems{ requiredQuestItems }, priorityQuestID{} {
+}
 
 //destructors not required for how I wrote the classes
 
@@ -29,18 +30,45 @@ std::vector<Quest> RaidPlan::GetSelectedQuests() const {
 std::vector<Item> RaidPlan::GetRequiredItems() const {
 	return requiredQuestItems;
 }
+std::string RaidPlan::GetPriorityQuestID() const {
+	return priorityQuestID;
+}
 
 void RaidPlan::DisplayRaidPlan() const {
-	std::cout << "RAID PLAN FOR " << mapName << ":" << std::endl;
-	
+	std::cout << "PRE-RAID PLAN\n" 
+		      << "MAP: " << mapName << std::endl;
+	          
+	int questCounter = 1;
 	for (const auto& quest : selectedQuests) {
-		quest.DisplayQuest();
+		std::string priorityQuestFlag = "";
+		if (quest.GetQuestID() == priorityQuestID) {
+			priorityQuestFlag = "PRIORITY QUEST ";
+		}
+
+		std::cout << questCounter << ". " << priorityQuestFlag << quest.GetQuestName() << ": \n";
+		int objCounter = 1;
+		for (const auto& objective : quest.GetObjectives()) {
+			if (!objective.GetComplete()) {
+				for (const auto& objMapID : objective.GetMapIDs()) {
+					if (objMapID == mapID) {
+						std::cout << "\t" << objCounter << ". " << objective.GetDescription() << std::endl;
+						objCounter++;
+						break;
+					}
+				}
+			}
+		}
+		if (objCounter == 1) {
+			std::cout << "No Objectives from this quest available to complete on " << mapName << std::endl;
+		}
+		questCounter++;
 	}
 	
 	std::cout << "REQUIRED ITEMS:" << std::endl;
+	int itemCounter = 1;
 	for (const auto& item : requiredQuestItems) {
-		item.DisplayItem();
-		std::cout << std::endl;
+		std::cout << "\t" << itemCounter << ". " << item.GetItemName() << std::endl;
+		itemCounter++;
 	}
 
 }
@@ -57,4 +85,7 @@ void RaidPlan::AddQuest(Quest newQuest) {
 }
 void RaidPlan::AddRequiredItem(Item newRequiredItem) {
 	requiredQuestItems.push_back(newRequiredItem);
+}
+void RaidPlan::SetPriorityQuestID(std::string questID) {
+	priorityQuestID = questID;
 }

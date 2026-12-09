@@ -10,9 +10,6 @@
 #include <map>
 #include <algorithm>
 
-
-
-
 void App::UserQuestProgression(PMC& activeProfile, std::vector<Quest> questVec) {
 
 	std::cout << "Quest Progression Input" << std::endl;

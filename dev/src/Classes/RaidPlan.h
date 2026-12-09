@@ -13,11 +13,13 @@ private:
 	std::string mapName;
 	std::vector<Quest> selectedQuests;
 	std::vector<Item> requiredQuestItems;
+	std::string priorityQuestID = ""; //this will be used if the player chooses a particular quest to accomplish vs choosing a map
 
 public:
 	RaidPlan();
 	RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests = {},
-		std::vector<Item> requiredQuestItems = {});
+		std::vector<Item> requiredQuestItems = {}, std::string priorityQuestID = {}
+);
 	//destructors not required for how I wrote the classes
 
 	//getters
@@ -25,6 +27,7 @@ public:
 	std::string GetMapName() const;
 	std::vector<Quest> GetSelectedQuests() const;
 	std::vector<Item> GetRequiredItems() const;
+	std::string GetPriorityQuestID() const;
 
 	void DisplayRaidPlan() const;
 
@@ -33,4 +36,5 @@ public:
 	void SetMapName(std::string mapName);
 	void AddQuest(Quest quest);
 	void AddRequiredItem(Item requiredItem);
+	void SetPriorityQuestID(std::string questID);
 };
