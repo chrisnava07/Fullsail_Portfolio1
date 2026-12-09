@@ -141,22 +141,28 @@
   <ItemGroup>
     <ClCompile Include="dev\src\API\TarkovAPI.cpp" />
     <ClCompile Include="dev\src\API\TarkovDataParser.cpp" />
+    <ClCompile Include="dev\src\App.cpp" />
     <ClCompile Include="dev\src\classes\Item.cpp" />
     <ClCompile Include="dev\src\classes\Objective.cpp" />
     <ClCompile Include="dev\src\Classes\PMC.cpp" />
     <ClCompile Include="dev\src\classes\Quest.cpp" />
     <ClCompile Include="dev\src\classes\RaidPlan.cpp" />
     <ClCompile Include="dev\src\main.cpp" />
+    <ClCompile Include="dev\src\Utilities\Display.cpp" />
+    <ClCompile Include="dev\src\Utilities\Input.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dev\src\API\TarkovAPI.h" />
     <ClInclude Include="dev\src\API\TarkovDataParser.h" />
+    <ClInclude Include="dev\src\App.h" />
     <ClInclude Include="dev\src\classes\Item.h" />
     <ClInclude Include="dev\src\classes\Objective.h" />
     <ClInclude Include="dev\src\Classes\PMC.h" />
     <ClInclude Include="dev\src\classes\Quest.h" />
     <ClInclude Include="dev\src\classes\RaidPlan.h" />
+    <ClInclude Include="dev\src\Utilities\Display.h" />
     <ClInclude Include="dev\src\utilities\Enums.h" />
+    <ClInclude Include="dev\src\Utilities\Input.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

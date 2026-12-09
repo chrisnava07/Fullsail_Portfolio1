@@ -1,8 +1,11 @@
 C:\School_Code\Portfolio_1\dev\src\API\TarkovAPI.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\TarkovAPI.obj
 C:\School_Code\Portfolio_1\dev\src\API\TarkovDataParser.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\TarkovDataParser.obj
+C:\School_Code\Portfolio_1\dev\src\App.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\App.obj
 C:\School_Code\Portfolio_1\dev\src\classes\Item.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\Item.obj
 C:\School_Code\Portfolio_1\dev\src\classes\Objective.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\Objective.obj
 C:\School_Code\Portfolio_1\dev\src\Classes\PMC.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\PMC.obj
 C:\School_Code\Portfolio_1\dev\src\classes\Quest.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\Quest.obj
 C:\School_Code\Portfolio_1\dev\src\classes\RaidPlan.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\RaidPlan.obj
 C:\School_Code\Portfolio_1\dev\src\main.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\main.obj
+C:\School_Code\Portfolio_1\dev\src\Utilities\Display.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\Display.obj
+C:\School_Code\Portfolio_1\dev\src\Utilities\Input.cpp;C:\School_Code\Portfolio_1\TarkovRa.41B43657\x64\Debug\Input.obj
