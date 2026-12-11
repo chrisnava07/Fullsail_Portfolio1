@@ -127,15 +127,18 @@ void App::Run() {
 	int userObjectiveSelect;
 	int userMapSelect;
 	int counter;
+	char raidPlanQuestChoice;
 	std::string selectedMapID = "";
+	std::string selectedMapName = "";
 	std::vector<Quest> selectedRaidQuests;
 	Quest selectedQuest;
+	RaidPlan activePlan;
 
 
 	while (running) {
 		ClearScreen();
 		DisplayMainMenu();
-		userInput = GetMenuChoice(1, 9);
+		userInput = GetMenuChoice(0, 9);
 		switch (userInput) {
 		case 1:
 			ClearScreen();
@@ -242,7 +245,6 @@ void App::Run() {
 				break;
 			}
 			selectedQuest = activeProfile.GetAcceptedIncompleteQuests()[userQuestSelect];
-			selectedRaidQuests.push_back(selectedQuest);
 			break;
 		case 7:
 			ClearScreen();
@@ -254,6 +256,88 @@ void App::Run() {
 			break;
 		case 9:
 			ClearScreen();
+			std::cout << "Make Raid Plan" << std::endl;
+			std::cout << "Would you like to make a raid plan against a specific quest? Y/N" << std::endl;
+			raidPlanQuestChoice = GetCharacterInput("yn");
+			if (raidPlanQuestChoice == 'y') {
+				if (selectedQuest.GetQuestID().empty()) {
+					std::cout << "Please go to the main menu and select a quest";
+				}
+				else {
+					//figure out what maps are available for that quest
+					std::vector<std::string> availableMaps;
+					for (const auto& singleQuest : activeProfile.GetAcceptedIncompleteQuests()) {
+						if (singleQuest.GetQuestID() == selectedQuest.GetQuestID()) {
+							for (const auto& singleObjective : singleQuest.GetObjectives()) {
+								if (!singleObjective.GetComplete()) {
+									for (const auto& singleMap : singleObjective.GetMapIDs()) {
+										availableMaps.push_back(singleMap);
+									}
+								}
+								
+							}
+						}
+					}
+					//present the maps to the user
+					if (availableMaps.size() == 1) {
+						selectedMapID = availableMaps[0];
+						selectedMapName = parser.GetMapName(availableMaps[0]);
+						std::cout << "Selected map is " << selectedMapName << std::endl;
+					}
+					else {
+						std::cout << "Your selected quest has objectives on these maps, which one would you like to run?" << std::endl;
+						int mapCounter = 1;
+						for (const auto& singleMap : availableMaps) {
+							std::cout << mapCounter << ". " << parser.GetMapName(singleMap) << std::endl;
+							mapCounter++;
+						}
+						int userMapSelect = GetMenuChoice(1, availableMaps.size());
+						selectedMapID = availableMaps[userMapSelect - 1];
+						selectedMapName = parser.GetMapName(availableMaps[userMapSelect - 1]);
+					}
+					//pass information to generate Raid Plan
+					//GeneratePlan(const PMC& activeProfile, const TarkovDataParser& parser, const std::string& mapID, const std::string& priorityQuestID = "")
+					if (selectedQuest.GetQuestID().empty()) {
+						activePlan = GeneratePlan(activeProfile, parser, selectedMapID, "");
+					}
+					else {
+						activePlan = GeneratePlan(activeProfile, parser, selectedMapID, selectedQuest.GetQuestID());
+					}
+				}
+			}
+			else if (raidPlanQuestChoice == 'n') {
+				if (selectedMapID.empty()) {
+					std::cout << "Which Map are you running?" << std::endl;
+					counter = 1;
+					mapKeys.clear(); // clearing in case you select a map more than 1 time
+					for (const auto& [mapID, mapName] : maps) {
+						std::cout << counter << ". " << mapName << std::endl;
+						//storing keys in a vector as I go seems like the easiest way to access
+						mapKeys.push_back(mapID);
+						counter++;
+					}
+
+					userMapSelect = GetMenuChoice(0, mapKeys.size()) - 1;
+					if (userMapSelect < 0 || userMapSelect >= mapKeys.size()) {
+						break;
+					}
+					selectedMapID = mapKeys[userMapSelect];
+				}
+				
+				if (selectedQuest.GetQuestID().empty()) {
+					activePlan = GeneratePlan(activeProfile, parser, selectedMapID, "");
+				}
+				else {
+					activePlan = GeneratePlan(activeProfile, parser, selectedMapID, selectedQuest.GetQuestID());
+				}
+			}
+			
+			activePlan.DisplayRaidPlan();
+			std::cout << "Back to main menu? Y" << std::endl;
+			GetCharacterInput("y");
+			break;
+		case 0:
+			ClearScreen();
 			std::cout << "QUITTING" << std::endl;
 			running = false;
 			break;
@@ -263,4 +347,43 @@ void App::Run() {
 			break;
 		}
 	}
+}
+
+RaidPlan App::GeneratePlan(const PMC& activeProfile, const TarkovDataParser& parser, const std::string& mapID, const std::string& priorityQuestID) {
+	//when this method is called, the user will have already selected a map and optionally selected a priority quest that they're hoping to complete
+	std::vector<Item> requiredRaidItems;
+	std::vector<Quest> selectedRaidQuests;
+	
+
+	for (const auto& singleQuest : activeProfile.GetAcceptedIncompleteQuests()) {
+		std::vector<Objective> selectedRaidObjectives;
+		for (const auto& singleObjective : singleQuest.GetObjectives()) {
+			if (!singleObjective.GetComplete()) {
+				for (const auto& singleMapID : singleObjective.GetMapIDs()) {
+					if (singleMapID == mapID) {
+						selectedRaidObjectives.push_back(singleObjective);
+
+						//pull objective target item ID, look that item ID up to generate an Item Object (this probably means to use the parser), add that item object to the RaidItems 
+						std::string targetItemID = singleObjective.GetTargetItemID();
+						int qty = singleObjective.GetRequiredItemCount();
+						if (!targetItemID.empty()) { //targetItemID can come back as a blank string, this will catch that
+							for (int counter = 1; counter <= qty; counter++) {
+								requiredRaidItems.push_back(parser.GetItemByID(targetItemID));
+							}
+						}
+						break; //stop searching for more maps, there should not be the same map listed multiple times.
+					}
+				}
+			}
+			
+		}
+		if (!selectedRaidObjectives.empty()) {
+			//this will only add the quest if there are objectives able to be completed on this map
+			Quest singleRaidQuest(singleQuest.GetQuestID(), singleQuest.GetQuestName(), singleQuest.GetTraderName(), singleQuest.GetRequiredLevel(), selectedRaidObjectives);
+			selectedRaidQuests.push_back(singleRaidQuest); //this will be passed to the RaidPlan and only contain relevant quests and their relevant objectives
+		}
+		
+	}
+	std::string mapName = parser.GetMapName(mapID);
+	return RaidPlan(mapID, mapName, selectedRaidQuests, requiredRaidItems, priorityQuestID);
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <map>
 #include "Quest.h"
 #include "Item.h"
 #include "../Utilities/Enums.h"
@@ -65,12 +66,15 @@ void RaidPlan::DisplayRaidPlan() const {
 	}
 	
 	std::cout << "REQUIRED ITEMS:" << std::endl;
+	std::map<std::string, int> itemCounts;
+	for (const auto& singleItem : requiredQuestItems) {
+		itemCounts[singleItem.GetItemName()]++;
+	}
 	int itemCounter = 1;
-	for (const auto& item : requiredQuestItems) {
-		std::cout << "\t" << itemCounter << ". " << item.GetItemName() << std::endl;
+	for (const auto& [k,v] : itemCounts) {
+		std::cout << "\t" << itemCounter << ". " << k << ": " << v << std::endl;
 		itemCounter++;
 	}
-
 }
 
 //setters

@@ -11,7 +11,7 @@ void DisplayObjectives(const PMC& activeProfile, const std::string& questID);
 void DisplayQuests(const PMC& activeProfile) {
 	int counter = 1;
 	for (auto& singleQuest : activeProfile.GetAcceptedIncompleteQuests()) {
-		std::cout << counter << ". " << singleQuest.GetQuestName();
+		std::cout << counter << ". " << singleQuest.GetQuestName() << std::endl;
 		counter++;
 	}
 }
@@ -46,5 +46,6 @@ void DisplayMainMenu() {
 		<< "6. Select Quest\n"
 		<< "7. Switch Profile [STRETCH GOAL]\n"
 		<< "8. New Profile [STRETCH GOAL]\n"
-		<< "9. Quit\n";
+		<< "9. Generate Raid Plan\n"
+		<< "0. Quit\n";
 }
