@@ -13,7 +13,7 @@ RaidPlan::RaidPlan() : mapID{}, mapName{}, selectedQuests{}, requiredQuestItems{
 
 //overloaded
 RaidPlan::RaidPlan(std::string mapID, std::string mapName, std::vector<Quest> selectedQuests, std::vector<Item> requiredQuestItems, std::string priorityQuestID) : 
-	mapID{ mapID }, mapName{ mapName }, selectedQuests{ selectedQuests }, requiredQuestItems{ requiredQuestItems }, priorityQuestID{} {
+	mapID{ mapID }, mapName{ mapName }, selectedQuests{ selectedQuests }, requiredQuestItems{ requiredQuestItems }, priorityQuestID{ priorityQuestID } {
 }
 
 //destructors not required for how I wrote the classes

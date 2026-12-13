@@ -1,6 +1,7 @@
 #include "Input.h"
 #include <cctype>
 #include <stdexcept>
+#include <cstddef>
 
 int GetMenuChoice(int minInput, int maxInput) {
 	//this method is distinct from the char input both because I'm returning an integer and the valid inputs will be variable based on things like
@@ -14,28 +15,21 @@ int GetMenuChoice(int minInput, int maxInput) {
 	while (invalidUserInput) {
 		try {
 			std::cin >> userInput;
+			std::size_t processedCharacters = 0;
 
-			bool validInputBool = false;
-			std::vector<std::string> validInput;
-			int counter = minInput;
-			for (counter; counter <= maxInput; counter++) {
-				validInput.push_back(std::to_string(counter));
+			result = std::stoi(userInput, &processedCharacters);
+
+			if (processedCharacters != userInput.length()) {
+				throw std::invalid_argument("Invalid input");
 			}
 
-			for (auto& validInputChar : validInput) {
-				if (userInput == validInputChar) {
-					validInputBool = true;
-					result = std::stoi(userInput);
-				}
-			}
-
-			if (!validInputBool) {
-				throw std::invalid_argument("Invalid input.");
+			if (result < minInput || result > maxInput) {
+				throw std::out_of_range("You've entered an input that is out of the accepted range.");
 			}
 			invalidUserInput = false;
 		}
-		catch (const std::invalid_argument& error) {
-			std::cout << error.what() << " Enter a number between " << minInput << " and " << maxInput << std::endl;
+		catch (...) {
+			std::cout << " Enter a number between " << minInput << " and " << maxInput << std::endl;
 		}
 	}
 	return result;
