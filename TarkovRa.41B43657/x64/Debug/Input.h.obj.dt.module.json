@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "TarkovRa.41B43657\\x64\\Debug\\Input.obj",
+            "outputs": [
+                "TarkovRa.41B43657\\x64\\Debug\\Input.h.obj.dt.module.json",
+                "TarkovRa.41B43657\\x64\\Debug\\Input.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
