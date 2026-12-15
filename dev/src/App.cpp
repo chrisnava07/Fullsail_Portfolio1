@@ -3,6 +3,7 @@
 #include "Classes/Quest.h"
 #include "Utilities/Input.h"
 #include "Utilities/Display.h"
+#include "Utilities/ProfileManager.h"
 #include <iostream>
 #include <cctype>
 #include <stdexcept>
@@ -13,6 +14,16 @@
 void App::UserQuestProgression(PMC& activeProfile, std::vector<Quest> questVec) {
 
 	std::cout << "Quest Progression Input" << std::endl;
+	
+	std::cout << "PMC Name?" << std::endl;
+	std::string pmcName;
+	std::cin >> pmcName;
+	activeProfile.SetName(pmcName);
+
+	std::cout << "PMC Level?" << std::endl;
+	int pmcLevel;
+	std::cin >> pmcLevel;
+	activeProfile.SetLevel(pmcLevel);
 
 	std::cout << "QUEST LIST:\n";
 	if (activeProfile.GetUnacceptedQuests().empty() &&
@@ -138,7 +149,7 @@ void App::Run() {
 	while (running) {
 		ClearScreen();
 		DisplayMainMenu();
-		userInput = GetMenuChoice(0, 9);
+		userInput = GetMenuChoice(0, 10);
 		switch (userInput) {
 		case 1:
 			ClearScreen();
@@ -335,6 +346,11 @@ void App::Run() {
 			activePlan.DisplayRaidPlan();
 			std::cout << "Back to main menu? Y" << std::endl;
 			GetCharacterInput("y");
+			break;
+		case 10:
+			ClearScreen();
+			std::cout << "Saving Profile" << std::endl;
+			SaveProfile(activeProfile);
 			break;
 		case 0:
 			ClearScreen();

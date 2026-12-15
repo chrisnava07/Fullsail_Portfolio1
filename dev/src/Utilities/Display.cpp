@@ -47,5 +47,6 @@ void DisplayMainMenu() {
 		<< "7. Switch Profile [STRETCH GOAL]\n"
 		<< "8. New Profile [STRETCH GOAL]\n"
 		<< "9. Generate Raid Plan\n"
+		<< "10. Save Profile\n"
 		<< "0. Quit\n";
 }
