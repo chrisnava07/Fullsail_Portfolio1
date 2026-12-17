@@ -1,5 +1,6 @@
 #include "ProfileManager.h"
 #include "../Classes/Quest.h"
+#include "Input.h"
 #include <nlohmann/json.hpp>
 #include <filesystem>
 #include <iostream>
@@ -83,8 +84,64 @@ bool SaveProfile(const PMC& profile, const std::string& saveLocation) {
 }
 
 
-PMC LoadProfile(const std::string& profileName, const std::string& saveLocation) {
+PMC LoadProfile(const TarkovDataParser& parser, const std::string& saveLocation) { //const std::string& profileName, 
 	PMC activePMC;
+
+	std::vector<std::string> profileList = GetProfileList(saveLocation);
+
+	if (profileList.size() == 0) {
+		std::cout << "There are no saved profiles, returning a blank profile" << std::endl;
+		return activePMC;
+	}
+	std::cout << "Which profile would you like to load?" << std::endl;
+	DisplayProfileList(saveLocation);
+
+	int maxMenuChoice = (int)profileList.size();
+	int profileChoice = GetMenuChoice(1,maxMenuChoice) - 1;
+
+	std::string chosenProfile = profileList[profileChoice];
+
+	nlohmann::json profileData = nlohmann::json::object();
+	std::ifstream profileFile(saveLocation + "/" + chosenProfile);
+	if (!profileFile.is_open()) {
+		std::cout << "File could not be opened to load profile, returning blank profile" << std::endl;
+		return activePMC;
+	}
+
+	try {
+		profileData = nlohmann::json::parse(profileFile);
+	}
+	catch (const nlohmann::json::parse_error& error) {
+		std::cout << "File could not be opened to load profile, returning blank profile" << std::endl;
+		return activePMC;
+	}
+	std::vector<std::string> acceptedAndCompletedQuestIDs;
+
+
+	activePMC.SetName(profileData["name"]);
+	activePMC.SetLevel(profileData["level"]);
+	for (const auto& singleQuest : profileData["quests"]) {
+		acceptedAndCompletedQuestIDs.push_back(singleQuest["questID"]);
+		if (singleQuest["complete"] == true) {
+			activePMC.AddCompleteQuest(parser.GetQuestByID(singleQuest["questID"]));
+		}
+		else {
+			activePMC.AddAcceptedIncompleteQuest(parser.GetQuestByID(singleQuest["questID"]));
+			for (const auto& singleObjective : singleQuest["objectives"]) {
+				activePMC.UpdateObjective(singleQuest["questID"], singleObjective["objectiveID"], singleObjective["complete"]);
+			}
+		}
+	}
+
+	for (const auto& singleQuest : parser.GetQuests()) {
+		// this loop will populate the unaccepted quests to the PMC profile
+		auto iterator = std::find(acceptedAndCompletedQuestIDs.begin(), acceptedAndCompletedQuestIDs.end(), singleQuest.GetQuestID());
+
+		if (iterator == acceptedAndCompletedQuestIDs.end()) {//if the quest isnt found, add it to the unaccepted quest vector, if it is found, just ignore it
+			activePMC.AddUnacceptedQuest(singleQuest);
+		}
+	}
+
 
 	return activePMC;
 

@@ -44,9 +44,10 @@ void DisplayMainMenu() {
 		<< "4. Update Player Information\n"
 		<< "5. Select Raid Map\n"
 		<< "6. Select Quest\n"
-		<< "7. Switch Profile [STRETCH GOAL]\n"
+		<< "7. Switch/Load Profile\n"
 		<< "8. New Profile [STRETCH GOAL]\n"
 		<< "9. Generate Raid Plan\n"
 		<< "10. Save Profile\n"
+		<< "11. Display Accepted Quests\n"
 		<< "0. Quit\n";
 }

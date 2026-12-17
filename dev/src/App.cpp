@@ -149,7 +149,7 @@ void App::Run() {
 	while (running) {
 		ClearScreen();
 		DisplayMainMenu();
-		userInput = GetMenuChoice(0, 10);
+		userInput = GetMenuChoice(0, 11);
 		switch (userInput) {
 		case 1:
 			ClearScreen();
@@ -259,7 +259,8 @@ void App::Run() {
 			break;
 		case 7:
 			ClearScreen();
-			std::cout << "Switch Profile [STRETCH GOAL]" << std::endl;
+			std::cout << "Switch/Load Profile" << std::endl;
+			activeProfile = LoadProfile(parser);
 			break;
 		case 8:
 			ClearScreen();
@@ -285,7 +286,7 @@ void App::Run() {
 										availableMaps.push_back(singleMap);
 									}
 								}
-								
+
 							}
 						}
 					}
@@ -334,7 +335,7 @@ void App::Run() {
 					}
 					selectedMapID = mapKeys[userMapSelect];
 				}
-				
+
 				if (selectedQuest.GetQuestID().empty()) {
 					activePlan = GeneratePlan(activeProfile, parser, selectedMapID, "");
 				}
@@ -342,7 +343,7 @@ void App::Run() {
 					activePlan = GeneratePlan(activeProfile, parser, selectedMapID, selectedQuest.GetQuestID());
 				}
 			}
-			
+
 			activePlan.DisplayRaidPlan();
 			std::cout << "Back to main menu? Y" << std::endl;
 			GetCharacterInput("y");
@@ -351,6 +352,18 @@ void App::Run() {
 			ClearScreen();
 			std::cout << "Saving Profile" << std::endl;
 			SaveProfile(activeProfile);
+			break;
+		case 11:
+			ClearScreen();
+			std::cout << "Display Accepted Quests" << std::endl;
+			counter = 1;
+			for (const auto& singleQuest : activeProfile.GetAcceptedIncompleteQuests()) {
+				std::cout << "QUEST " << counter << ":\n";
+				singleQuest.DisplayQuest();
+				counter++;
+			}
+			std::cout << "Back to main menu? Y" << std::endl;
+			GetCharacterInput("y");
 			break;
 		case 0:
 			ClearScreen();
