@@ -42,13 +42,13 @@ bool Quest::IsComplete() const {
 }
 
 void Quest::DisplayQuest() const {
-	std::cout << "Quest ID: " << questID << std::endl;
-	std::cout << "Quest Name: " << questName << std::endl;
-	std::cout << "Trader Name: " << traderName << std::endl;
-	std::cout << "Required Level: " << requiredLevel << std::endl;
-	std::cout << "Objectives: " << objectives.size() << std::endl;
+	std::cout << "\tQuest ID: " << questID << std::endl;
+	std::cout << "\tQuest Name: " << questName << std::endl;
+	std::cout << "\tTrader Name: " << traderName << std::endl;
+	std::cout << "\tRequired Level: " << requiredLevel << std::endl;
+	std::cout << "\tObjectives: " << objectives.size() << std::endl;
 	for (int i = 0; i < objectives.size(); i++) {
-		std::cout << i + 1 << ": " << objectives[i].GetDescription() << "\n\tComplete: " << (objectives[i].GetComplete() ? "Yes" : "No") << std::endl; //I was referencing the quest completion rather than the objective completion
+		std::cout << "\t\t" << i + 1 << ": " << objectives[i].GetDescription() << "\n\t\t\tComplete: " << (objectives[i].GetComplete() ? "Yes" : "No") << std::endl; //I was referencing the quest completion rather than the objective completion
 	}
 }
 

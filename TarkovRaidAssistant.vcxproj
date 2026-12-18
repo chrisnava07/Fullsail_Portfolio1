@@ -150,6 +150,7 @@
     <ClCompile Include="dev\src\main.cpp" />
     <ClCompile Include="dev\src\Utilities\Display.cpp" />
     <ClCompile Include="dev\src\Utilities\Input.cpp" />
+    <ClCompile Include="dev\src\Utilities\ProfileManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dev\src\API\TarkovAPI.h" />
@@ -163,6 +164,7 @@
     <ClInclude Include="dev\src\Utilities\Display.h" />
     <ClInclude Include="dev\src\utilities\Enums.h" />
     <ClInclude Include="dev\src\Utilities\Input.h" />
+    <ClInclude Include="dev\src\Utilities\ProfileManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

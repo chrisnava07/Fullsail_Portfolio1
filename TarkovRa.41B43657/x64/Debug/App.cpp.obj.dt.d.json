@@ -236,7 +236,8 @@
             "c:\\vcpkg\\installed\\x64-windows\\include\\nlohmann\\ordered_map.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\any",
             "c:\\vcpkg\\installed\\x64-windows\\include\\nlohmann\\detail\\macro_unscope.hpp",
-            "c:\\vcpkg\\installed\\x64-windows\\include\\nlohmann\\thirdparty\\hedley\\hedley_undef.hpp"
+            "c:\\vcpkg\\installed\\x64-windows\\include\\nlohmann\\thirdparty\\hedley\\hedley_undef.hpp",
+            "c:\\school_code\\portfolio_1\\dev\\src\\utilities\\profilemanager.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

@@ -48,6 +48,9 @@
     <ClCompile Include="dev\src\Utilities\Display.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="dev\src\Utilities\ProfileManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dev\src\classes\Item.h">
@@ -81,6 +84,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="dev\src\Utilities\Display.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dev\src\Utilities\ProfileManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -14,7 +14,7 @@ int GetMenuChoice(int minInput, int maxInput) {
 
 	while (invalidUserInput) {
 		try {
-			std::cin >> userInput;
+			std::getline(std::cin, userInput);
 			std::size_t processedCharacters = 0;
 
 			result = std::stoi(userInput, &processedCharacters);
@@ -45,7 +45,7 @@ char GetCharacterInput(const std::string& validInput) {
 	char result = '\0';
 	while (invalidUserInput) {
 		try {
-			std::cin >> userCharInput;
+			std::getline(std::cin, userCharInput);
 			if (userCharInput.size() != 1) {
 				throw std::invalid_argument("Please Enter 1 Character");
 			}
